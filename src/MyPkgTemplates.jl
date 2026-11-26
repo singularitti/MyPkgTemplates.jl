@@ -16,7 +16,7 @@ import PkgTemplates: view, user_view, hook, source, destination
 
 export build
 
-const LTS = v"1.6.7"
+const LTS = v"1.10.14"
 
 @plugin struct MyDocs <: Plugin
     installation_md::String = "docs/src/man/installation.md"
@@ -66,15 +66,15 @@ function build(; user="singularitti", dir="~/.julia/dev", branch="main")
                 x86=true,
                 osx=true,
                 windows=true,
-                extra_versions=["1.9", "1.10", "1.11", "nightly"],
+                extra_versions=["1.10", "1.13", "1.14", "nightly"],
             ),
-            AppVeyor(; x86=true, extra_versions=["1.9", "1.10", "nightly"]),
+            AppVeyor(; x86=true, extra_versions=["1.10", "1.12", "nightly"]),
             CirrusCI(;
-                extra_versions=["1.9", "1.11"],
+                extra_versions=["1.12", "1.13"],
                 image="freebsd-12-1-release-amd64",
                 file="templates/cirrus.yml",
             ),
-            GitLabCI(; extra_versions=["1.9", "1.10", "1.11"]),
+            GitLabCI(; extra_versions=["1.10", "1.11", "1.13", "1.14"]),
             CompatHelper(),
             RegisterAction(),
             BlueStyleBadge(),
