@@ -1,0 +1,29 @@
+using {{{PKG}}}
+using Documenter
+
+DocMeta.setdocmeta!({{{PKG}}}, :DocTestSetup, :(using {{{PKG}}}); recursive=true)
+
+makedocs(;
+    modules=[{{{PKG}}}],
+    sitename="{{{PKG}}}.jl",
+    format=Documenter.HTML(;
+        prettyurls=get(ENV, "CI", "false") == "true",
+        canonical="{{{CANONICAL}}}",
+        edit_link={{{EDIT_LINK}}},
+    ),
+    pages=[
+        "Home" => "index.md",
+        "Manual" => [
+            "Installation Guide" => "man/installation.md",
+            "Troubleshooting" => "man/troubleshooting.md",
+        ],
+        "Reference" => ["Public API" => "lib/public.md", "Internals" => "lib/internals.md"],
+        "Developer Docs" => [
+            "Contributing" => "developers/contributing.md",
+            "Style Guide" => "developers/style-guide.md",
+            "Design Principles" => "developers/design-principles.md",
+        ],
+    ],
+)
+
+deploydocs(; repo="{{{REPO}}}", devbranch="{{{BRANCH}}}")

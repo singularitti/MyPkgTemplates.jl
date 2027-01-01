@@ -1,0 +1,111 @@
+name: CI
+on:
+  push:
+    branches:
+      - '<<&BRANCH>>'
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }} - ${{ matrix.os == 'macOS-latest' && 'arm64' || matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          <<#VERSIONS>>
+          - '<<&.>>'
+          <</VERSIONS>>
+        os:
+          <<#OS>>
+          - <<&.>>
+          <</OS>>
+        arch:
+          <<#ARCH>>
+          - <<&.>>
+          <</ARCH>>
+        exclude:
+          <<#EXCLUDES>>
+          - os: <<&E_OS>>
+            arch: <<&E_ARCH>>
+          <</EXCLUDES>>
+          # Julia 1.14 prereleases have no 32-bit Windows binary.
+          - os: windows-latest
+            arch: x86
+            version: 'pre'
+        include:
+          - version: '1.10'
+            os: ubuntu-latest
+            arch: x64
+            coverage: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+          arch: ${{ runner.os == 'macOS' && 'default' || matrix.arch }}
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          coverage: ${{ matrix.coverage || false }}
+      - uses: julia-actions/julia-processcoverage@v1
+        id: coverage
+        if: matrix.coverage && github.actor != 'dependabot[bot]'
+      # A newly generated package can have an empty module and no executable lines.
+      - name: Count executable lines in the coverage report
+        if: steps.coverage.outcome == 'success'
+        id: lcov
+        run: awk -F':' '/^LF:/ { total += $2 } END { print "lines=" total+0 }' lcov.info >> "$GITHUB_OUTPUT"
+      # Try both services even if one upload fails.
+      <<#HAS_COVERALLS>>
+      - uses: coverallsapp/github-action@v2
+        if: ${{ !cancelled() && steps.lcov.outputs.lines > 0 }}
+        with:
+          file: lcov.info
+      <</HAS_COVERALLS>>
+      <<#HAS_CODECOV>>
+      - uses: codecov/codecov-action@v7
+        if: ${{ !cancelled() && steps.lcov.outputs.lines > 0 }}
+        with:
+          files: lcov.info
+          disable_search: true
+          use_oidc: true
+          fail_ci_if_error: true
+      <</HAS_CODECOV>>
+  <<#HAS_DOCUMENTER>>
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-docdeploy@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+      - name: Run doctests
+        shell: julia --project=docs --color=yes {0}
+        run: |
+          using Documenter: DocMeta, doctest
+          using <<&PKG>>
+          DocMeta.setdocmeta!(<<&PKG>>, :DocTestSetup, :(using <<&PKG>>); recursive=true)
+          doctest(<<&PKG>>)
+  <</HAS_DOCUMENTER>>

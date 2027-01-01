@@ -2,4 +2,10 @@
 *.jl.cov
 *.jl.mem
 /Manifest.toml
+# LibGit2 needs a matching rule here to override global exclusions.
+/docs/
+!/docs/
+/docs/src/lib/
+!/docs/src/lib/
 /docs/build/
+/docs/Manifest*.toml
