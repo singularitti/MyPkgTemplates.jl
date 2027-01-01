@@ -2,3 +2,6 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 MyPkgTemplates = "df9f8480-9bd5-44b7-831b-75f25844f7e4"
 PkgTemplates = "14b8a8f1-9102-5b29-a752-f990bacb7fe1"
+
+[compat]
+PkgTemplates = "0.7.63"
