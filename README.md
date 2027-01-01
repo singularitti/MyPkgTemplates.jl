@@ -18,7 +18,7 @@ This repository was created and is maintained by
 
 ## Installation
 
-The package can be installed with the Julia package manager.
+Once registered, the package can be installed with the Julia package manager.
 From [the Julia REPL](https://docs.julialang.org/en/v1/stdlib/REPL/), type `]` to enter
 the [Pkg mode](https://docs.julialang.org/en/v1/stdlib/REPL/#Pkg-mode) and run:
 
@@ -39,8 +39,7 @@ julia> import Pkg; Pkg.add("{{{PKG}}}")
 
 ## Project status
 
-The package is developed for and tested against Julia `v1.6` and above on Linux, macOS, and
-Windows.
+The package is developed for and tested on Linux, macOS, and Windows.
 
 ## Questions and contributions
 

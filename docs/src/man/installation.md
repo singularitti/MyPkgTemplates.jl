@@ -5,7 +5,7 @@ Pages = ["installation.md"]
 Depth = 2:3
 ```
 
-Here are the installation instructions for package
+Here are the installation instructions for the package
 [{{{PKG}}}](https://github.com/{{{USER}}}/{{{PKG}}}.jl).
 If you have trouble installing it, please refer to our [Troubleshooting](@ref) page
 for more information.
@@ -14,16 +14,16 @@ for more information.
 
 First, you should install [Julia](https://julialang.org/). We recommend downloading it from
 [its official website](https://julialang.org/downloads/).
-The recommended way is to use a version manager
+The recommended way is to use the version manager
 [Juliaup](https://github.com/JuliaLang/juliaup).
 
-Install the latest Julia version by running this in your terminal:
+On Unix-like systems, install the latest Julia version by running this in your terminal:
 
 ```bash
 curl -fsSL https://install.julialang.org | sh
 ```
 
-on Unix-type systems. For Windows users, run
+On Windows, run
 
 ```bash
 winget install julia -s msstore
@@ -31,7 +31,7 @@ winget install julia -s msstore
 
 Once installed, `julia` will be available via the command line interface. This will install
 the Juliaup installation manager, which will automatically install Julia and help keep it up
-to date. The command `juliaup` is also installed. To install different Julia versions see
+to date. The command `juliaup` is also installed. To install different Julia versions, see
 `juliaup --help`.
 There is a [short video introduction to Juliaup](https://youtu.be/14zfdbzq5BM)
 made by its authors.
@@ -41,7 +41,7 @@ Please follow the detailed instructions on its website if you have to
 Some computing centers may have Julia preinstalled. Please contact your administrator for
 more information in that case.
 Additional information can be found here:
-[how to set up Julia on HPC systems](https://juliahpc.github.io/JuliaOnHPCClusters/).
+[how to set up Julia on HPC systems](https://juliahpc.github.io/).
 
 If you have [Homebrew](https://brew.sh) installed,
 [open `Terminal.app`](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)
@@ -54,46 +54,42 @@ brew install julia
 to install it as a [formula](https://docs.brew.sh/Formula-Cookbook).
 
 If you are also using [macOS](https://en.wikipedia.org/wiki/MacOS) and want to install it as
-a prebuilt binary app, type
+a prebuilt binary app, use the [`julia-app` cask](https://formulae.brew.sh/cask/julia-app).
+The following command uses its former name:
 
 ```bash
 brew install --cask julia
 ```
-
-instead.
 
 ### Which version should I pick?
 
 You can install the current stable release or the long-term support (LTS) release.
 
 - The current stable release is the latest release of Julia. It has access to
-  newer features, and is likely faster.
+  newer features and may be faster.
 - The long-term support release is an older version of Julia that has
   continued to receive bug and security fixes. However, it may not have the
   latest features or performance improvements.
 
 Most users should install the 'Current stable release' and update their Julia version
-whenever a new version is released. Note that any code you write on one version of the
-current stable release will continue to work on all subsequent releases.
+whenever a new version is released. Julia aims to keep its public API compatible
+across releases within the same major version.
 
 Users in restricted software environments, where enterprise IT controls software
 installations, may benefit from installing the long-term support release to reduce the
 frequency of updates.
 
-Versions above `v1.3`, especially the latest stable ones, are strongly recommended.
-This package is highly unlikely to work on `v1.0` and earlier versions.
-Since the Julia team has set `v1.6` as the LTS release,
-we will gradually drop support for versions below `v1.6`.
+For the Julia versions supported by {{{PKG}}}, see the `[compat]` section of
+[`Project.toml`](https://github.com/{{{USER}}}/{{{PKG}}}.jl/blob/{{{branch}}}/Project.toml).
 
-Julia and Julia packages support multiple operating systems and CPU architectures; check
-[this table](https://julialang.org/downloads/#supported_platforms) to see if it can be
-installed on your machine. For Mac computers with M-series processors, this package and its
-dependencies may not work. Please install the Intel-compatible version of Julia (for macOS
-x86-64) if any platform-related error occurs.
+Julia supports multiple operating systems and CPU architectures. Check
+[this table](https://julialang.org/downloads/support/#supported_platforms) to see if it can be
+installed on your machine. For Mac computers with M-series processors, use the
+native Apple silicon version of Julia.
 
 ## Install the package
 
-The following installation steps are demonstrated using macOS as the standard platform:
+The following installation steps assume that {{{PKG}}} is registered and use macOS as the standard platform:
 
 1. Open the Terminal app, and type `julia` to start an interactive session (known as the
    [REPL](https://docs.julialang.org/en/v1/stdlib/REPL/)).
